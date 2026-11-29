@@ -93,6 +93,10 @@
 
 {{< file variables-references/self-join/policy.rego >}}
 
+{{< file variables-references/self-join/ok.json >}}
+
+{{< file variables-references/self-join/dup.json >}}
+
 {{< run variables-references/self-join >}}
 
 `a` と `b` には、それぞれサーバーが 1 つずつ当てはめられます。`i != j` で同じ要素どうしの組み合わせを除き、名前が等しい組み合わせを探しています。`dup.json` では 1 番目と 3 番目のサーバーの名前が同じなので、`true` になりました。

@@ -10,6 +10,8 @@ Rego のルールは、条件が成り立たないと undefined になりまし�
 
 {{< file default-else/default/guest.json >}}
 
+{{< file default-else/default/admin.json >}}
+
 {{< run default-else/default >}}
 
 `admin.json` では、`allow` と `max_projects` の条件が成り立つので、それぞれの定義の値 `true` と `100` になりました。
@@ -51,6 +53,10 @@ Rego のルールは、条件が成り立たないと undefined になりまし�
 3. どちらでもなければ `"free"`
 
 {{< file default-else/else/pro.json >}}
+
+{{< file default-else/else/trial.json >}}
+
+{{< file default-else/else/none.json >}}
 
 {{< run default-else/else >}}
 

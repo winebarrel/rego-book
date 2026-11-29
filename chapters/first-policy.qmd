@@ -75,6 +75,10 @@
 
 ルール本体の条件は、すべて成り立つ必要があります。つまり、各行は AND でつながっています。`mfa_age_minutes` だけが違う 2 つの入力で評価してみます。
 
+{{< file first-policy/and/recent.json >}}
+
+{{< file first-policy/and/stale.json >}}
+
 {{< run first-policy/and >}}
 
 `stale.json` では `mfa_age_minutes` が 30 なので、3 つ目の条件が成り立たず、ルールの値は undefined になりました。ほかの 2 つの条件が成り立っていても、1 つでも成り立たなければ値は決まりません。
@@ -84,6 +88,10 @@
 条件のどれか 1 つが成り立てばよい場合は、同じ名前のルールを複数書きます。次のポリシーでは、メソッドが `GET` であるか、ユーザーが管理者であれば `allow` が `true` になります。
 
 {{< file first-policy/or/policy.rego >}}
+
+{{< file first-policy/or/get.json >}}
+
+{{< file first-policy/or/post.json >}}
 
 {{< run first-policy/or >}}
 
@@ -102,6 +110,10 @@
 `max_projects := 100 if { ... }` は、条件が成り立つと `max_projects` が `100` になるルールです。`max_projects` は 2 つ定義されていて、どちらか条件の成り立ったほうの値になります。
 
 1 つ目の `max_projects` の本体では、`is_paid` を参照しています。同じパッケージのルールは、ルール名だけで参照できます。`is_paid` の値が `true` なら、この条件は成り立ちます。`is_paid` が undefined のときは、条件は成り立ちません。
+
+{{< file first-policy/value/pro.json >}}
+
+{{< file first-policy/value/free.json >}}
 
 {{< run first-policy/value >}}
 

@@ -66,6 +66,8 @@ Conftest は、ファイルの拡張子からパーサー（ファイルを読�
 
 {{< file conftest-usage/output/policy/main.rego >}}
 
+{{< file conftest-usage/output/config.yaml >}}
+
 {{< run conftest-usage/output >}}
 
 `-o table` は表の形で表示します。ほかに `json`、`junit`（CI のテスト結果の形式）、`github`（GitHub Actions の注釈の形式）、`sarif` などを選べます。

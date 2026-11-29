@@ -105,6 +105,10 @@ Conftest が評価するのは、次の名前のルールです。`名前` は�
 
 {{< file conftest-internals/exception/policy/main.rego >}}
 
+{{< file conftest-internals/exception/app.yaml >}}
+
+`legacy.yaml` も同じ内容です。
+
 {{< run conftest-internals/exception >}}
 
 `exception` は、検査を外すルール名の配列を要素に持つ集合です。ルール名は、先頭の `deny_` などを除いた部分で書きます。`["latest"]` は、`deny_latest` を指しています。
