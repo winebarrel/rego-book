@@ -37,3 +37,14 @@ pre.console code span.fu {
   color: #8fd18f;
   font-weight: bold;
 }
+
+/* 表の見出し（th）の中のコードは、テーマの CSS で本文や表のセル（td）と同じ背景にならず、
+   ダークモードでは明るい背景に明るい文字で読めなくなるので、td と同じ指定にそろえる */
+th code:not(.sourceCode) {
+  background-color: rgba(233, 236, 239, 0.65);
+  padding: 0.2em;
+}
+
+.quarto-dark th code:not(.sourceCode) {
+  background-color: rgba(67, 67, 67, 0.65);
+}
