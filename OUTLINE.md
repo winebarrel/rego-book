@@ -30,7 +30,7 @@
 | 4. 複合値 | 配列、オブジェクト、集合 | Composite Values |
 | 5. 変数と参照 | 変数、参照、反復（`some`）、`_`、複数の式による結合 | Variables, References |
 | 6. 内包表記 | 配列・オブジェクト・集合の内包表記 | Comprehensions |
-| 7. ルール | 集合（`contains`）・オブジェクトを生成するルール、増分定義、完全定義、参照を含むルールヘッド、関数 | Rules |
+| 7. ルール | 単一値ルール（値の衝突を含む）、集合（`contains`）・オブジェクトを生成するルール、増分定義、参照を含むルールヘッド、関数 | Rules |
 | 8. 否定 | `not` | Negation |
 | 9. すべての要素に対する条件 | `every` と、否定を使った書き方 | Universal Quantification, Every Keyword |
 | 10. モジュール | コメント、パッケージ、インポート | Modules |
