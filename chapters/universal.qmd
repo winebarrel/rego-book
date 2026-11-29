@@ -10,6 +10,8 @@ Rego では、この条件を `every` で書くほか、否定や `count` を使
 
 {{< file universal/every/policy.rego >}}
 
+{{< file universal/every/ok.json >}}
+
 {{< file universal/every/ng.json >}}
 
 {{< run universal/every >}}
@@ -56,6 +58,10 @@ Rego では、この条件を `every` で書くほか、否定や `count` を使
 3 つの書き方は、空の配列ではどれも成り立ちますが、値そのものがないときに結果が異なります。
 
 {{< file universal/edge/policy.rego >}}
+
+{{< file universal/edge/empty.json >}}
+
+{{< file universal/edge/missing.json >}}
 
 {{< run universal/edge >}}
 

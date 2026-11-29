@@ -54,6 +54,8 @@
 
 {{< file keywords/and-or/admin.json >}}
 
+{{< file keywords/and-or/owner.json >}}
+
 {{< run keywords/and-or >}}
 
 `can_edit` は、管理者か所有者であれば成り立ちます。どちらの入力でも成り立ちました。
