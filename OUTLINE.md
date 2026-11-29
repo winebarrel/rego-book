@@ -33,7 +33,7 @@
 | 7. ルール | 単一値ルール（値の衝突を含む）、集合（`contains`）・オブジェクトを生成するルール、増分定義、参照を含むルールヘッド、関数 | Rules |
 | 8. 否定 | `not` | Negation |
 | 9. すべての要素に対する条件 | `every` と、否定を使った書き方 | Universal Quantification, Every Keyword |
-| 10. モジュール | コメント、パッケージ、インポート | Modules |
+| 10. モジュール | パッケージ、インポート、`input` と `data` | Modules |
 | 11. キーワードの整理 | `in`（所属判定）、`if`、`contains`、`some`、`or` | In / If / Contains / Some / And and Or Keyword |
 | 12. `with` | 入力・データ・関数の差し替え | With Keyword |
 | 13. `default` と `else` | 既定値、順序付きの評価 | Default Keyword, Else Keyword |
@@ -57,6 +57,7 @@
 | 機能 | ドキュメントで説明している位置 | この本で最初に説明する位置 | 理由 |
 | --- | --- | --- | --- |
 | `package`（最低限） | Modules > Packages | 2 章 | 最初のポリシーから必要になる |
+| コメント | Modules > Comments | 2 章 | どの言語でも最初に覚える基本的な書き方なので、最初のポリシーで説明する |
 | `:=` による値の定義（最低限） | Operators > Assignment | 2 章 | 最初のポリシーから必要になる |
 | `==` と比較演算子（最低限） | Operators | 2 章 | 条件を書くために必要になる |
 | ドットによるフィールドの参照（最低限） | References | 2 章 | `input.user.role` のように入力を読むために必要になる |

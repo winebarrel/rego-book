@@ -1,3 +1,4 @@
 package greeting
 
-message := "こんにちは"
+# あいさつのメッセージ
+message := "こんにちは" # 日本語で返す
