@@ -38,6 +38,15 @@ pre.console code span.fu {
   font-weight: bold;
 }
 
+/* Rego のコメントは、コードより目立たないように薄い色にする */
+pre.rego code span.co {
+  color: #a0a7ae;
+}
+
+.quarto-dark pre.rego code span.co {
+  color: #6c757d;
+}
+
 /* 表の見出し（th）の中のコードは、テーマの CSS で本文や表のセル（td）と同じ背景にならず、
    ダークモードでは明るい背景に明るい文字で読めなくなるので、td と同じ指定にそろえる */
 th code:not(.sourceCode) {
