@@ -1,2 +1,0 @@
-opa eval -d demo.rego -d demo_sub.rego --format pretty 'data.demo'
-opa eval -d demo.rego -d demo_sub.rego --format pretty 'data.demo.label("db-1")'
