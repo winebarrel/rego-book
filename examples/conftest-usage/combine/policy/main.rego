@@ -2,6 +2,7 @@ package main
 
 import future.keywords.not
 
+# Service の名前
 service_names contains file.contents.metadata.name if {
 	some file in input
 	file.contents.kind == "Service"

@@ -82,7 +82,7 @@
 
 {{< run opa-cli/test-fail >}}
 
-`FAILURES` の下に、評価の経過が表示されています。`policy.rego:8` の `internal.member_2("write", ...)` で失敗しています。`internal.member_2` は、`"write" in roles[...]` の `in` を表す内部の関数で、`viewer` の権限に `"write"` が含まれないために成り立たなかったことが分かります。
+`FAILURES` の下に、評価の経過が表示されています。`policy.rego:9` の `internal.member_2("write", ...)` で失敗しています。`internal.member_2` は、`"write" in roles[...]` の `in` を表す内部の関数で、`viewer` の権限に `"write"` が含まれないために成り立たなかったことが分かります。
 
 `opa test` は、失敗したテストがあると、0 以外の終了コードで終わります。CI でテストを実行すれば、ポリシーの変更で既存の判断が変わったことに気づけます。
 

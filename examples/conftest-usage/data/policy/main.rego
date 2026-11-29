@@ -2,6 +2,7 @@ package main
 
 import future.keywords.not
 
+# イメージ名の先頭（レジストリ）
 registry(image) := split(image, "/")[0]
 
 deny contains msg if {

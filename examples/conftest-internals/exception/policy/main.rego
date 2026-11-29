@@ -8,6 +8,7 @@ deny_root contains "do not run as root" if {
 	input.user == "root"
 }
 
+# legacy.yaml だけ、latest の検査を外す
 exception contains rules if {
 	data.conftest.file.name == "legacy.yaml"
 	rules := ["latest"]
