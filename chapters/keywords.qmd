@@ -68,6 +68,24 @@
 
 `and` と `or` は OPA 1.20.0 で追加されたキーワードです。Conftest 0.71.1（組み込まれている OPA は 1.21.1）でも使えます。
 
+### 値が undefined のとき
+
+`and` と `or` では、値が undefined の項は、`false` と同じく成り立たないものとして扱われます。
+
+{{< file keywords/and-or-undefined/policy.rego >}}
+
+{{< file keywords/and-or-undefined/input.json >}}
+
+{{< run keywords/and-or-undefined >}}
+
+入力のユーザーには `owner` も `email` もないので、`input.user.owner` と `input.user.email` は undefined です。
+
+- `can_edit` は、`input.user.owner` は成り立ちませんが、`input.user.admin` が成り立つので、成り立ちます。
+- `can_delete` は、`and` の片方の `input.user.owner` が成り立たないので、成り立ちません。
+- `can_view` は、`endswith` の引数の `input.user.email` が undefined です。「否定」の章で見たように、`import future.keywords.not` がないときの `not` は、このように関数の引数が undefined だと、ルール本体全体が成り立たなくなりました。`or` ではそうならず、`endswith(...)` の項が成り立たないだけです。もう片方の `input.user.admin` が成り立つので、`can_view` は成り立ちます。
+
+`or` と `and` の各項は、それぞれ独立に評価されます。ある項の中で値が undefined になっても、影響はその項の中だけにとどまります。
+
 ## キーワードの一覧
 
 これまでに説明したキーワードをまとめます。
@@ -88,4 +106,4 @@
 
 - `値 in コレクション` は、値が含まれるかを `true` か `false` で返します。オブジェクトでは値を調べ、`キー, 値 in オブジェクト` でキーと値の組を調べます。
 - ルール本体の式が 1 つなら、`ルール if 式` と波かっこを省略できます。
-- `and` と `or` で、1 つの式の中で条件を組み合わせられます。`and` は `or` より先に結び付きます。
+- `and` と `or` で、1 つの式の中で条件を組み合わせられます。`and` は `or` より先に結び付きます。値が undefined の項は成り立たないものとして扱われ、その影響は項の中だけにとどまります。
