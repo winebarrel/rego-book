@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language>
-<!-- コマンドと出力を表示するブロック用の定義（この本のために作成）。"$ " で始まる行をコマンドとして色分けする -->
+<!-- コマンドと出力を表示するブロック用の定義（この本のために作成）。"$ " で始まる行（と、行末の "\" で続く行）をコマンドとして色分けする -->
 <language name="Console" section="Other" version="1" kateversion="5.0" extensions="" license="CC0-1.0">
   <highlighting>
     <contexts>
@@ -8,7 +8,10 @@
         <Detect2Chars char="$" char1=" " attribute="Prompt" context="Command" column="0"/>
         <RegExpr String="." attribute="Output" context="Output" lookAhead="true"/>
       </context>
-      <context name="Command" attribute="Command" lineEndContext="#pop"/>
+      <context name="Command" attribute="Command" lineEndContext="#pop">
+        <!-- 行末の "\" で次の行に続くコマンドは、次の行もコマンドとして色付けする -->
+        <LineContinue attribute="Command" context="#stay"/>
+      </context>
       <context name="Output" attribute="Output" lineEndContext="#pop"/>
     </contexts>
     <itemDatas>

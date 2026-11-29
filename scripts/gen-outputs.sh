@@ -11,6 +11,17 @@ cd "$(dirname "$0")/.."
 
 status=0
 
+# 本文に表示するコマンドの行を出力する。長い opa eval は、最後の引数（クエリ）を
+# "\" で次の行に送って見やすくする。実行するコマンドは変えない。
+display_command() {
+  local line="$1"
+  if [ "${#line}" -gt 60 ] && [[ "$line" =~ ^(opa\ eval\ .*)\ (\'[^\']*\')$ ]]; then
+    printf '$ %s \\\n    %s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+  else
+    printf '$ %s\n' "$line"
+  fi
+}
+
 while IFS= read -r -d '' cmdfile; do
   dir="$(dirname "$cmdfile")"
   base="$(basename "$cmdfile")"
@@ -22,7 +33,7 @@ while IFS= read -r -d '' cmdfile; do
   : > "$out"
   while IFS= read -r line || [ -n "$line" ]; do
     [ -z "$line" ] && continue
-    echo "\$ $line" >> "$out"
+    display_command "$line" >> "$out"
     if ! (cd "$dir" && NO_COLOR=1 bash -c "$line") >> "$out" 2>&1; then
       failed=1
     fi
